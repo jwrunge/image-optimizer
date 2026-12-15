@@ -1,8 +1,8 @@
 import resolve from '@rollup/plugin-node-resolve'
 import commonjs from '@rollup/plugin-commonjs'
 import json from '@rollup/plugin-json'
-import { terser } from 'rollup-plugin-terser'
-import babel from 'rollup-plugin-babel'
+import terser from '@rollup/plugin-terser'
+import { babel } from '@rollup/plugin-babel'
 
 const production = !process.env.ROLLUP_WATCH;
 
@@ -19,6 +19,7 @@ export default [
 			json(),
 
 			babel({
+				babelHelpers: 'bundled',
 				extensions: [ '.js', '.mjs', '.html' ]
 			}),
 			
@@ -49,6 +50,7 @@ export default [
 			json(),
 
 			babel({
+				babelHelpers: 'bundled',
 				extensions: [ '.js', '.mjs', '.html' ]
 			}),
 			

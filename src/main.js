@@ -65,9 +65,9 @@ export function createOptimizationFolders(destination, imageFolder, breakpoints)
     
                 let outputPath = path.join(breakpoints[j].dir, shortPath, fileName + ".webp")
                 let originalFileUpdated = fs.statSync(path.join(sourceFolder, images[i])).mtime
-                let newFileUpdated = fs.statSync(outputPath).mtime
                 
-                if(!fs.existsSync(outputPath) || originalFileUpdated > newFileUpdated) {
+                //Only read the output's date once we know it exists: a first run has none yet
+                if(!fs.existsSync(outputPath) || originalFileUpdated > fs.statSync(outputPath).mtime) {
                     sharp(path.join(sourceFolder, images[i]))  
                         .rotate()
                         .resize({ width: breakpoints[j].size, withoutEnlargement: true })
@@ -81,7 +81,7 @@ export function createOptimizationFolders(destination, imageFolder, breakpoints)
             }
         }
         else {
-            console.log("Could not process " + image[i] + ": filetype not supported.")
+            console.log("Could not process " + images[i] + ": filetype not supported.")
         }
     }
 }
